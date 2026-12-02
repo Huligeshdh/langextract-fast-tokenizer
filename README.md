@@ -1,16 +1,14 @@
-## Measured
+# langextract-fast-tokenizer
 
-Hindi plus English, 58,800 characters, best of three runs, token counts
-identical (14,400 both):
+A drop-in replacement for LangExtract's default tokenizer. It returns the
+identical token stream — same token types, same character intervals, same
+newline flags — and runs three to four times faster.
 
-| Machine | `RegexTokenizer` | `FastTokenizer` | Speedup |
-| --- | --- | --- | --- |
-| Windows 11, Python 3.11 | 78.3 ms | 24.5 ms | **3.20x** |
-| Linux, Python 3.12 | 385 ms | 95 ms | **4.05x** |
+The scanning core is Rust. When the extension is not built, the same algorithm
+runs in pure Python, so results never depend on which path is active, only the
+speed does.
 
-Both are the pure-Python path. The speedup varies with the machine; the token
-output does not.
+## Install
 
-A Rust core is included in this repository (`src/lib.rs`); once built it
-replaces the Python scanner and the speedup grows well beyond this. The Python
-path stays as the fallback, so results never depend on which one is active.
+```bash
+pip install langextract-fast-tokenizer
