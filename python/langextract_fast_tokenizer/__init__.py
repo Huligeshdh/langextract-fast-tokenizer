@@ -5,10 +5,10 @@ LangExtract accepts one::
 
     from langextract_fast_tokenizer import FastTokenizer
 
-    tokens = FastTokenizer().tokenize("टैब मेटफॉर्मिन 500mg दिन में दो बार।")
+    tokens = FastTokenizer().tokenize("à¤Ÿà¥ˆà¤¬ à¤®à¥‡à¤Ÿà¤«à¥‰à¤°à¥à¤®à¤¿à¤¨ 500mg à¤¦à¤¿à¤¨ à¤®à¥‡à¤‚ à¤¦à¥‹ à¤¬à¤¾à¤°à¥¤")
 
-The scanning core is Rust. When the extension is not built — a source checkout
-without a toolchain, or a platform with no wheel — the same algorithm runs in
+The scanning core is Rust. When the extension is not built â€” a source checkout
+without a toolchain, or a platform with no wheel â€” the same algorithm runs in
 pure Python, so results never change, only speed does.
 """
 
@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover
     NATIVE = False
 
 __all__ = ["FastTokenizer", "NATIVE"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 class FastTokenizer(Tokenizer):
@@ -72,3 +72,4 @@ class FastTokenizer(Tokenizer):
             for index, (token_type, start, end, after_newline) in enumerate(rows)
         ]
         return TokenizedText(text=text, tokens=tokens)
+
