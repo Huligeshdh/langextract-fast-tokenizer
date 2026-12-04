@@ -1,5 +1,10 @@
 # langextract-fast-tokenizer
 
+[![PyPI](https://img.shields.io/pypi/v/langextract-fast-tokenizer)](https://pypi.org/project/langextract-fast-tokenizer/)
+[![Python](https://img.shields.io/pypi/pyversions/langextract-fast-tokenizer)](https://pypi.org/project/langextract-fast-tokenizer/)
+[![Tests](https://github.com/Huligeshdh/langextract-fast-tokenizer/actions/workflows/tests.yml/badge.svg)](https://github.com/Huligeshdh/langextract-fast-tokenizer/actions)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+
 A drop-in replacement for LangExtract's default tokenizer. It returns the identical token stream — same token types, same character intervals, same newline flags — and runs three to four times faster.
 
 The scanning core is Rust. When the extension is not built, the same algorithm runs in pure Python, so results never depend on which path is active, only the speed does.
